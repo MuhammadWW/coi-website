@@ -5,7 +5,9 @@ import { Hero } from "@/components/ui/Hero";
 import { GradientText } from "@/components/ui/GradientText";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TiltCard } from "@/components/ui/TiltCard";
+import { ImageCard } from "@/components/ui/ImageCard";
 import { RevealOnScroll } from "@/components/effects/RevealOnScroll";
+import { NetworkTopology } from "@/components/effects/NetworkTopology";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { CONTACT_OFFICES, CONTACT_TOPICS } from "@/lib/content";
 
@@ -14,6 +16,27 @@ export const metadata: Metadata = {
   description:
     "Get in touch with the CO+I team — partnerships, press, sustainability programs, careers, and community questions.",
 };
+
+const VISIT_GALLERY = [
+  {
+    src: "https://picsum.photos/seed/coi-visit-redmond/900/700?grayscale",
+    eyebrow: "Redmond, US",
+    title: "Headquarters & engineering.",
+    body: "Where the rack designs, control planes, and cloud roadmaps come together with the rest of Microsoft.",
+  },
+  {
+    src: "https://picsum.photos/seed/coi-visit-dublin/900/700?grayscale",
+    eyebrow: "Dublin, IE",
+    title: "Europe operations hub.",
+    body: "Operations, energy, and regional engineering for the EMEA fleet — built around our largest European campus.",
+  },
+  {
+    src: "https://picsum.photos/seed/coi-visit-singapore/900/700?grayscale",
+    eyebrow: "Singapore, SG",
+    title: "APAC operations & design.",
+    body: "Asia-Pacific regional teams designing for the climates, grids, and growth of half the world's customers.",
+  },
+];
 
 export default function ContactPage() {
   return (
@@ -25,6 +48,34 @@ export default function ContactPage() {
         subtitle="Partnerships, press, community concerns, sustainability collaborations — drop us a line and we'll route it to the right team."
         backdrop="mesh-violet"
         size="medium"
+        media={
+          <div className="relative">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] opacity-50 blur-3xl"
+              style={{
+                background:
+                  "radial-gradient(closest-side, rgba(15,15,15,0.16), transparent 72%)",
+              }}
+            />
+            <div className="glass relative overflow-hidden rounded-[2rem] p-4 sm:p-6">
+              <div className="mb-3 flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.24em] text-ink/55">
+                <span className="inline-flex items-center gap-2">
+                  <span className="size-1.5 animate-pulse-slow rounded-full bg-ink/80" />
+                  Live · CO+I network
+                </span>
+                <span>9 regions shown</span>
+              </div>
+              <NetworkTopology />
+              <div className="mt-3 flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.22em] text-ink/45">
+                <span>Latency · medians</span>
+                <span className="font-mono tabular-nums text-ink/70">
+                  US-E ↔ EU 78ms · EU ↔ AP 142ms
+                </span>
+              </div>
+            </div>
+          </div>
+        }
       />
 
       <section className="relative px-6 py-16 sm:py-24">
@@ -82,6 +133,41 @@ export default function ContactPage() {
                 </ul>
               </div>
             </RevealOnScroll>
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-label="Where we work"
+        className="relative px-6 py-24 sm:py-32"
+      >
+        <div className="mx-auto max-w-7xl">
+          <RevealOnScroll>
+            <SectionHeading
+              eyebrow="Where we work"
+              title={
+                <>
+                  Local presence,{" "}
+                  <GradientText>global operations.</GradientText>
+                </>
+              }
+              lede="A few of the cities our regional engineering and operations teams call home."
+            />
+          </RevealOnScroll>
+
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {VISIT_GALLERY.map((v, i) => (
+              <RevealOnScroll key={v.title} delay={i * 0.06}>
+                <ImageCard
+                  src={v.src}
+                  alt={v.title}
+                  eyebrow={v.eyebrow}
+                  title={v.title}
+                  body={v.body}
+                  aspect="aspect-[4/3]"
+                />
+              </RevealOnScroll>
+            ))}
           </div>
         </div>
       </section>

@@ -8,6 +8,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { ImageCard } from "@/components/ui/ImageCard";
 import { CTASection } from "@/components/ui/CTASection";
+import { HeroImageCollage } from "@/components/ui/HeroImageCollage";
 import { RevealOnScroll } from "@/components/effects/RevealOnScroll";
 import { ABOUT_PILLARS, ABOUT_TIMELINE } from "@/lib/content";
 
@@ -50,6 +51,45 @@ const PEOPLE_GALLERY = [
   },
 ];
 
+const FIELD_MOMENTS = [
+  {
+    src: "https://picsum.photos/seed/coi-field-control/900/700?grayscale",
+    eyebrow: "Control room",
+    title: "Eyes on every region, around the clock.",
+    body: "A fleet-wide control surface — telemetry from every rack, every breaker, every coolant loop, watched by humans the metal already trusts.",
+  },
+  {
+    src: "https://picsum.photos/seed/coi-field-tunnel/900/700?grayscale",
+    eyebrow: "Network spine",
+    title: "Lit fiber, end to end.",
+    body: "Subsea cables. Long-haul terrestrial routes. Metro rings. We light fiber for our own latency budget — not someone else's.",
+  },
+  {
+    src: "https://picsum.photos/seed/coi-field-construction/900/700?grayscale",
+    eyebrow: "On the build",
+    title: "Pouring the next gigawatt of cloud.",
+    body: "Concrete, steel, switchgear. A new region starts as a hole in the ground and ends with the first byte of customer traffic.",
+  },
+  {
+    src: "https://picsum.photos/seed/coi-field-rack/900/700?grayscale",
+    eyebrow: "Rack & stack",
+    title: "From design to dressed in days.",
+    body: "Rack designs validated in our own labs, replicated by automation in the field. Cabling that passes a white-glove walkthrough.",
+  },
+  {
+    src: "https://picsum.photos/seed/coi-field-substation/900/700?grayscale",
+    eyebrow: "Energy",
+    title: "We engineer the grid we draw from.",
+    body: "Substations, on-site batteries, microgrids. Designed to keep regions live during the worst day a utility has ever had.",
+  },
+  {
+    src: "https://picsum.photos/seed/coi-field-lab/900/700?grayscale",
+    eyebrow: "Materials lab",
+    title: "The chemistry of cooler, denser racks.",
+    body: "Liquid loops, novel dielectrics, and recyclable materials that ratchet density up and water draw down — every generation.",
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
@@ -65,6 +105,29 @@ export default function AboutPage() {
           </MagneticButton>
         }
         backdrop="mesh-violet"
+        backdropExtra="datacenter"
+        media={
+          <HeroImageCollage
+            tiles={[
+              {
+                src: "https://picsum.photos/seed/coi-hero-about-a/700/900?grayscale",
+                alt: "Engineer reviewing blueprints in a server hall",
+                eyebrow: "Inside the build",
+              },
+              {
+                src: "https://picsum.photos/seed/coi-hero-about-b/700/900?grayscale",
+                alt: "Operators monitoring fleet telemetry on multi-screen wall",
+                eyebrow: "Always on",
+              },
+              {
+                src: "https://picsum.photos/seed/coi-hero-about-c/900/720?grayscale",
+                alt: "Wide aerial view of a CO+I datacenter campus at dawn",
+                eyebrow: "The campus",
+              },
+            ]}
+            caption="The people running the cloud."
+          />
+        }
       />
 
       <section className="relative px-6 py-24 sm:py-32">
@@ -169,7 +232,42 @@ export default function AboutPage() {
                   eyebrow={p.eyebrow}
                   title={p.title}
                   body={p.body}
-                  aspect="portrait"
+                  aspect="aspect-[3/4]"
+                />
+              </RevealOnScroll>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-label="From the field"
+        className="relative px-6 py-24 sm:py-32"
+      >
+        <div className="mx-auto max-w-7xl">
+          <RevealOnScroll>
+            <SectionHeading
+              eyebrow="From the field"
+              title={
+                <>
+                  A walk through{" "}
+                  <GradientText>a working day.</GradientText>
+                </>
+              }
+              lede="Snapshots from the regions, control rooms, and labs where the cloud is actually built and kept alive."
+            />
+          </RevealOnScroll>
+
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {FIELD_MOMENTS.map((m, i) => (
+              <RevealOnScroll key={m.title} delay={i * 0.05}>
+                <ImageCard
+                  src={m.src}
+                  alt={m.title}
+                  eyebrow={m.eyebrow}
+                  title={m.title}
+                  body={m.body}
+                  aspect="aspect-[4/3]"
                 />
               </RevealOnScroll>
             ))}

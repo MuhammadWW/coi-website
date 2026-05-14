@@ -9,6 +9,7 @@ import { StatCard } from "@/components/ui/StatCard";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { ImageCard } from "@/components/ui/ImageCard";
 import { CTASection } from "@/components/ui/CTASection";
+import { HeroImageCollage } from "@/components/ui/HeroImageCollage";
 import { RevealOnScroll } from "@/components/effects/RevealOnScroll";
 import { Sparkline } from "@/components/effects/Sparkline";
 import {
@@ -88,6 +89,29 @@ export default function SustainabilityPage() {
           </MagneticButton>
         }
         backdrop="aurora-emerald"
+        media={
+          <HeroImageCollage
+            tiles={[
+              {
+                src: "https://picsum.photos/seed/coi-hero-sus-a/700/900?grayscale",
+                alt: "Solar panels stretching toward the horizon at a campus power site",
+                eyebrow: "Solar",
+              },
+              {
+                src: "https://picsum.photos/seed/coi-hero-sus-b/700/900?grayscale",
+                alt: "Wind turbines silhouetted against a clear sky",
+                eyebrow: "Wind",
+              },
+              {
+                src: "https://picsum.photos/seed/coi-hero-sus-c/900/720?grayscale",
+                alt: "Forested watershed near a CO+I water-replenishment project",
+                eyebrow: "Water + land",
+              },
+            ]}
+            glow="rgba(20,80,55,0.22)"
+            caption="Every watt. Every drop."
+          />
+        }
       />
 
       <section

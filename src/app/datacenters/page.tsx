@@ -13,6 +13,7 @@ import { ScrollPinSection } from "@/components/effects/ScrollPinSection";
 import FlyingPosters from "@/components/effects/FlyingPosters";
 import { DatacenterCutaway } from "@/components/effects/DatacenterCutaway";
 import Globe from "@/components/effects/Globe";
+import { HeroImageCollage } from "@/components/ui/HeroImageCollage";
 import { RegionExplorer } from "@/components/sections/RegionExplorer";
 import {
   DATACENTER_LAYERS,
@@ -53,6 +54,29 @@ export default function DatacentersPage() {
           </MagneticButton>
         }
         backdrop="mesh"
+        backdropExtra="datacenter"
+        media={
+          <HeroImageCollage
+            tiles={[
+              {
+                src: "https://picsum.photos/seed/coi-hero-dc-a/700/900?grayscale",
+                alt: "Aerial of a hyperscale datacenter campus at sunrise",
+                eyebrow: "Campus",
+              },
+              {
+                src: "https://picsum.photos/seed/coi-hero-dc-b/700/900?grayscale",
+                alt: "Hot aisle inside a server hall",
+                eyebrow: "Server hall",
+              },
+              {
+                src: "https://picsum.photos/seed/coi-hero-dc-c/900/720?grayscale",
+                alt: "Subsea cable being landed at a coastal cable station",
+                eyebrow: "Subsea spine",
+              },
+            ]}
+            caption="One fleet. Six continents."
+          />
+        }
       />
 
       <section className="relative px-6 py-24 sm:py-32">

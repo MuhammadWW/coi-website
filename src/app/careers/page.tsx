@@ -9,6 +9,8 @@ import { TiltCard } from "@/components/ui/TiltCard";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import { BentoGrid } from "@/components/ui/BentoGrid";
 import { CTASection } from "@/components/ui/CTASection";
+import { ImageCard } from "@/components/ui/ImageCard";
+import { HeroImageCollage } from "@/components/ui/HeroImageCollage";
 import { RevealOnScroll } from "@/components/effects/RevealOnScroll";
 import { CAREER_OPENINGS, CAREER_REASONS, CAREER_TEAMS } from "@/lib/content";
 
@@ -17,6 +19,45 @@ export const metadata: Metadata = {
   description:
     "Engineer the cloud at planetary scale. Open roles across site engineering, hardware, energy, construction, security, and software.",
 };
+
+const TEAMS_GALLERY = [
+  {
+    src: "https://picsum.photos/seed/coi-careers-software/900/700?grayscale",
+    eyebrow: "Software",
+    title: "Control planes that run the metal.",
+    body: "Distributed systems, telemetry pipelines, and the self-healing automation that turns racks into a single declarative cloud.",
+  },
+  {
+    src: "https://picsum.photos/seed/coi-careers-hardware/900/700?grayscale",
+    eyebrow: "Hardware",
+    title: "Custom silicon, custom racks.",
+    body: "Boards, accelerators, cooling loops — designed so every watt and every cycle behaves the way Azure needs it to.",
+  },
+  {
+    src: "https://picsum.photos/seed/coi-careers-energy/900/700?grayscale",
+    eyebrow: "Energy",
+    title: "Bring new clean power online.",
+    body: "Long-duration storage, renewables PPAs, grid balancing — engineering the grid we draw from, not just buying off it.",
+  },
+  {
+    src: "https://picsum.photos/seed/coi-careers-construction/900/700?grayscale",
+    eyebrow: "Construction",
+    title: "Stand up gigawatt campuses.",
+    body: "Site selection, civil works, switchgear, commissioning — everything between a hole in the ground and first packet.",
+  },
+  {
+    src: "https://picsum.photos/seed/coi-careers-security/900/700?grayscale",
+    eyebrow: "Security",
+    title: "Trust, designed in at the layer below software.",
+    body: "Physical, supply-chain, and operational security across every region — the hardest part of running the world's cloud.",
+  },
+  {
+    src: "https://picsum.photos/seed/coi-careers-network/900/700?grayscale",
+    eyebrow: "Network",
+    title: "Light fiber for our own latency budget.",
+    body: "Subsea, terrestrial, metro. We design, build, and operate the optical and packet networks that knit regions together.",
+  },
+];
 
 export default function CareersPage() {
   return (
@@ -33,6 +74,29 @@ export default function CareersPage() {
           </MagneticButton>
         }
         backdrop="aurora-violet"
+        backdropExtra="datacenter"
+        media={
+          <HeroImageCollage
+            tiles={[
+              {
+                src: "https://picsum.photos/seed/coi-hero-careers-a/700/900?grayscale",
+                alt: "Engineer routing fiber inside a server hall",
+                eyebrow: "On the floor",
+              },
+              {
+                src: "https://picsum.photos/seed/coi-hero-careers-b/700/900?grayscale",
+                alt: "Hardware lab with custom racks under test",
+                eyebrow: "Hardware lab",
+              },
+              {
+                src: "https://picsum.photos/seed/coi-hero-careers-c/900/720?grayscale",
+                alt: "Construction crew on a new datacenter campus",
+                eyebrow: "New regions",
+              },
+            ]}
+            caption="Where the next decade of cloud is built."
+          />
+        }
       />
 
       <section className="relative px-6 py-24 sm:py-32">
@@ -110,6 +174,41 @@ export default function CareersPage() {
                 </RevealOnScroll>
               ))}
             </BentoGrid>
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-label="Teams in motion"
+        className="relative scroll-mt-24 px-6 py-24 sm:py-32"
+      >
+        <div className="mx-auto max-w-7xl">
+          <RevealOnScroll>
+            <SectionHeading
+              eyebrow="Teams in motion"
+              title={
+                <>
+                  Pictures from{" "}
+                  <GradientText>where the work happens.</GradientText>
+                </>
+              }
+              lede="Six disciplines, one mission — here's what a Tuesday looks like across them."
+            />
+          </RevealOnScroll>
+
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {TEAMS_GALLERY.map((t, i) => (
+              <RevealOnScroll key={t.title} delay={i * 0.05}>
+                <ImageCard
+                  src={t.src}
+                  alt={t.title}
+                  eyebrow={t.eyebrow}
+                  title={t.title}
+                  body={t.body}
+                  aspect="aspect-[4/3]"
+                />
+              </RevealOnScroll>
+            ))}
           </div>
         </div>
       </section>
