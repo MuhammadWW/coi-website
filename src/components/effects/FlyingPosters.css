@@ -1,0 +1,15 @@
+.posters-container {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+.posters-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Enforce monochrome to fit the white/gray theme. */
+  filter: grayscale(1) contrast(1.05) brightness(0.96);
+}
